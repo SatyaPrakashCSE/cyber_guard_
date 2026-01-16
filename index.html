@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awareness & Safety Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>CyberGuard</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#analyzer"><i class="fas fa-search"></i> Analyzer</a></li>
+                <li><a href="#tips"><i class="fas fa-lightbulb"></i> Safety Tips</a></li>
+                <li><a href="#helpline"><i class="fas fa-phone-alt"></i> Helpline</a></li>
+            </ul>
+            <div class="theme-toggle">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1><span class="highlight">Protect Yourself</span> From Online Threats</h1>
+                <p class="hero-subtitle">Identify phishing attempts, suspicious messages, and scams with our intelligent detection system. Stay safe in the digital world.</p>
+                <a href="#analyzer" class="cta-button">
+                    <i class="fas fa-play-circle"></i> Start Analysis
+                </a>
+            </div>
+            <div class="hero-image">
+                <div class="floating-icons">
+                    <i class="fas fa-lock"></i>
+                    <i class="fas fa-shield-alt"></i>
+                    <i class="fas fa-user-secret"></i>
+                    <i class="fas fa-key"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Analyzer Section -->
+    <section class="analyzer-section" id="analyzer">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-search-plus"></i> Message Analyzer</h2>
+                <p>Paste suspicious messages to check for phishing indicators</p>
+            </div>
+            
+            <div class="analyzer-card">
+                <div class="input-section">
+                    <div class="input-header">
+                        <h3><i class="fas fa-envelope"></i> Check Your Message</h3>
+                        <span class="badge">AI-Powered Detection</span>
+                    </div>
+                    
+                    <textarea 
+                        id="messageInput" 
+                        rows="6" 
+                        placeholder="Paste SMS / Email / WhatsApp message here to analyze for phishing attempts..."
+                        class="message-input"
+                    ></textarea>
+                    
+                    <div class="input-footer">
+                        <span><i class="fas fa-info-circle"></i> We analyze for suspicious keywords, links, and patterns</span>
+                        <button class="analyze-btn" onclick="checkMessage()">
+                            <i class="fas fa-shield-alt"></i> Check Message
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="result-section">
+                    <div class="result-header">
+                        <h3><i class="fas fa-chart-bar"></i> Analysis Results</h3>
+                        <div class="status-indicators">
+                            <div class="status-indicator safe">
+                                <div class="status-dot"></div>
+                                <span>Safe</span>
+                            </div>
+                            <div class="status-indicator suspicious">
+                                <div class="status-dot"></div>
+                                <span>Suspicious</span>
+                            </div>
+                            <div class="status-indicator phishing">
+                                <div class="status-dot"></div>
+                                <span>Phishing</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-display">
+                        <div class="result-card" id="resultContainer">
+                            <div class="result-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="result-content">
+                                <h4 id="resultTitle">Waiting for Analysis</h4>
+                                <p id="result">Paste a message and click "Check Message" to see results</p>
+                                <div class="score-display">
+                                    <div class="score-bar">
+                                        <div class="score-fill" id="scoreFill"></div>
+                                    </div>
+                                    <span class="score-text">Risk Score: <span id="scoreValue">0</span>/10</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="reasons-card">
+                            <h4><i class="fas fa-list-ul"></i> Detection Reasons</h4>
+                            <div class="reasons-list" id="reasons">
+                                <div class="empty-state">
+                                    <i class="fas fa-clipboard-list"></i>
+                                    <p>Detailed analysis results will appear here</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Tips Section -->
+    <section class="tips-section" id="tips">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-lightbulb"></i> Essential Safety Tips</h2>
+                <p>Follow these guidelines to protect yourself online</p>
+            </div>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon" style="background: #e3f2fd;">
+                        <i class="fas fa-ban" style="color: #1976d2;"></i>
+                    </div>
+                    <h3>Never Share OTP</h3>
+                    <p>Your One-Time Password is personal. No legitimate organization will ever ask for it.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon" style="background: #f3e5f5;">
+                        <i class="fas fa-link" style="color: #7b1fa2;"></i>
+                    </div>
+                    <h3>Avoid Unknown Links</h3>
+                    <p>Don't click on links from unknown senders. Hover to check URLs before clicking.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon" style="background: #e8f5e9;">
+                        <i class="fas fa-university" style="color: #388e3c;"></i>
+                    </div>
+                    <h3>Bank Security</h3>
+                    <p>Banks never ask for passwords or PINs via email, SMS, or phone calls.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon" style="background: #fff3e0;">
+                        <i class="fas fa-user-check" style="color: #f57c00;"></i>
+                    </div>
+                    <h3>Verify Senders</h3>
+                    <p>Always verify the sender's identity before responding to urgent requests.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon" style="background: #fce4ec;">
+                        <i class="fas fa-key" style="color: #c2185b;"></i>
+                    </div>
+                    <h3>Strong Passwords</h3>
+                    <p>Use unique, complex passwords for different accounts and enable 2FA.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon" style="background: #e0f7fa;">
+                        <i class="fas fa-sync-alt" style="color: #0097a7;"></i>
+                    </div>
+                    <h3>Regular Updates</h3>
+                    <p>Keep your software, apps, and antivirus updated to patch security vulnerabilities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Helpline Section -->
+    <section class="helpline-section" id="helpline">
+        <div class="container">
+            <div class="helpline-card">
+                <div class="helpline-content">
+                    <h2><i class="fas fa-phone-alt"></i> Need Immediate Help?</h2>
+                    <p>If you suspect you've been targeted by cybercrime, contact these official channels immediately.</p>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: #ffebee;">
+                                <i class="fas fa-globe" style="color: #d32f2f;"></i>
+                            </div>
+                            <div class="contact-info">
+                                <h3>Cyber Crime Portal</h3>
+                                <a href="https://cybercrime.gov.in" target="_blank" class="contact-link">
+                                    cybercrime.gov.in <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: #e8f5e9;">
+                                <i class="fas fa-phone" style="color: #388e3c;"></i>
+                            </div>
+                            <div class="contact-info">
+                                <h3>National Helpline</h3>
+                                <a href="tel:1930" class="contact-link">
+                                    <i class="fas fa-phone"></i> 1930
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon" style="background: #e3f2fd;">
+                                <i class="fas fa-exclamation-triangle" style="color: #1976d2;"></i>
+                            </div>
+                            <div class="contact-info">
+                                <h3>Emergency Response</h3>
+                                <p>Report incidents within 1 hour for better recovery chances</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="helpline-image">
+                    <div class="emergency-alert">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h3>Act Quickly!</h3>
+                        <p>If you've shared sensitive information, immediately contact your bank and change passwords.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>CyberGuard</span>
+                </div>
+                <p class="footer-tagline">Empowering you with tools and knowledge to stay safe online.</p>
+                
+                <div class="footer-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+                
+                <p class="footer-disclaimer">
+                    <i class="fas fa-info-circle"></i> This tool provides basic detection for educational purposes. Always verify with official sources.
+                </p>
+                
+                <p class="copyright">© 2024 CyberGuard Awareness Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
